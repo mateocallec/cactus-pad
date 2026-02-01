@@ -1,0 +1,41 @@
+# Local node modules (npm ci will be run inside the image)
+node_modules
+backend/node_modules
+frontend/node_modules
+
+# Logs and temporary files
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+*.log
+*.tmp
+tmp
+.tmp
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+
+# TypeScript / build output
+dist
+build
+
+# Frontend (if not built inside the backend image)
+frontend/dist
+frontend/.vite
+
+# Git
+.git
+.gitignore
+
+# macOS / Linux / Windows specific files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose.yml
+
+# Container data
+container-data

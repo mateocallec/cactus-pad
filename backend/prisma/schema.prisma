@@ -1,0 +1,24 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "esm"
+  engineType   = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Pad {
+  pk           Int       @id @default(autoincrement()) @map("pk")
+  id           String    @unique @default(uuid()) @map("id")
+  slug         String    @unique @map("slug")
+  content      String    @map("content")
+  isProtected  Boolean   @default(false) @map("is_protected")
+  passwordHash String?   @map("password_hash")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  expiresAt    DateTime? @map("expires_at")
+
+  @@map("pads")
+}

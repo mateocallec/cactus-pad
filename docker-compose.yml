@@ -1,0 +1,42 @@
+services:
+  cactus_db:
+    image: postgres:15-alpine
+    container_name: cactus_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-cactus}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cactus}
+      POSTGRES_DB: ${DB_NAME:-cactus_pad}
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./container-data/database:/var/lib/postgresql/data
+    networks:
+      - cactus_network
+
+  cactus_pad:
+    image: cactus-pad:latest
+    container_name: cactus_pad
+    restart: always
+    environment:
+      DB_HOST: cactus_db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-cactus}
+      DB_PASSWORD: ${DB_PASSWORD:-cactus}
+      DB_NAME: ${DB_NAME:-cactus_pad}
+      DB_ENCRYPTION: ${DB_ENCRYPTION}
+      CACTUS_PAD_EXPIRATION: ${CACTUS_PAD_EXPIRATION:-172800}
+      NODE_ENV: production
+      VITE_BASE_URL: ${CACTUS_BASE_URL:-cactuspad}
+    ports:
+      - '2100:2100' # Backend
+      - '2101:2101' # Websockets
+      - '2102:2102' # Frontend
+    depends_on:
+      - cactus_db
+    networks:
+      - cactus_network
+
+networks:
+  cactus_network:
+    driver: bridge

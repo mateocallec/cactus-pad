@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Cactus Pad Design System
+   Background: #240010 (deep burgundy)
+   Secondary: #DB045F (vibrant magenta)
+   Text: #FFFAFA (snow white)
+*/
+
+@layer base {
+  :root {
+    --background: 340 100% 7%;
+    --foreground: 0 100% 98%;
+
+    --card: 340 80% 10%;
+    --card-foreground: 0 100% 98%;
+
+    --popover: 340 80% 10%;
+    --popover-foreground: 0 100% 98%;
+
+    --primary: 336 97% 44%;
+    --primary-foreground: 0 100% 98%;
+
+    --secondary: 340 60% 15%;
+    --secondary-foreground: 0 100% 98%;
+
+    --muted: 340 50% 12%;
+    --muted-foreground: 340 20% 60%;
+
+    --accent: 336 97% 44%;
+    --accent-foreground: 0 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 100% 98%;
+
+    --border: 340 40% 20%;
+    --input: 340 40% 18%;
+    --ring: 336 97% 44%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --glow-primary: 0 0 20px hsl(336 97% 44% / 0.4);
+    --glow-primary-strong: 0 0 30px hsl(336 97% 44% / 0.6);
+    --editor-bg: 340 100% 5%;
+    --editor-line-number: 340 30% 35%;
+    --navbar-bg: 340 80% 8%;
+  }
+
+  ::selection {
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  ::moz-selection {
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  .dark {
+    --background: 340 100% 7%;
+    --foreground: 0 100% 98%;
+    --card: 340 80% 10%;
+    --card-foreground: 0 100% 98%;
+    --popover: 340 80% 10%;
+    --popover-foreground: 0 100% 98%;
+    --primary: 336 97% 44%;
+    --primary-foreground: 0 100% 98%;
+    --secondary: 340 60% 15%;
+    --secondary-foreground: 0 100% 98%;
+    --muted: 340 50% 12%;
+    --muted-foreground: 340 20% 60%;
+    --accent: 336 97% 44%;
+    --accent-foreground: 0 100% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 100% 98%;
+    --border: 340 40% 20%;
+    --input: 340 40% 18%;
+    --ring: 336 97% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-primary-strong {
+    box-shadow: var(--glow-primary-strong);
+  }
+
+  .editor-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .editor-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--editor-bg));
+  }
+
+  .editor-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .editor-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
