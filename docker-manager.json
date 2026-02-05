@@ -1,6 +1,6 @@
 {
   "username": "mateocallec",
-  "name": "cactus-pad:1.0.0-alpha.1",
+  "name": "cactus-pad:1.0.0-beta.1",
   "registry-host": "registry-1.docker.io",
   "registry-port": 5000,
   "docker-compose": "docker-compose.yml",

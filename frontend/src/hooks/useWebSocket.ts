@@ -6,6 +6,7 @@ import {
   updateCactusKeyPassword,
 } from '@/lib/sessionStorage';
 import { toast } from '@/hooks/use-toast';
+import { DOMAIN, USE_TLS, WS_PORT } from '@/config/env';
 
 export interface PadMeta {
   id: string;
@@ -36,8 +37,13 @@ interface UseWebSocketOptions {
   onError: (code: number) => void;
 }
 
-// You'll need to set this to your actual WebSocket server URL
-const WS_URL = 'ws://localhost:2101/ws';
+const WS_URL =
+  (USE_TLS == true || USE_TLS === 'true' ? 'wss' : 'ws') +
+  '://' +
+  DOMAIN +
+  ':' +
+  (WS_PORT || '2101') +
+  '/ws';
 
 export function useWebSocket({
   slug,

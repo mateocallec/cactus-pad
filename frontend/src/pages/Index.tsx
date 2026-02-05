@@ -4,7 +4,7 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Lock, Share2, Clock, ArrowRight } from 'lucide-react';
-import { BASE_URL } from '@/config/env';
+import { DOMAIN, USE_TLS, FRONTEND_PORT } from '@/config/env';
 
 export default function Index() {
   const [slug, setSlug] = useState('');
@@ -100,7 +100,17 @@ export default function Index() {
             <div className="flex gap-2">
               <div className="flex-1 relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">
-                  {BASE_URL || 'cactuspad'}/
+                  {(USE_TLS == true || USE_TLS === 'true' ? 'https' : 'http') +
+                    '://' +
+                    DOMAIN ||
+                    'localhost' +
+                      ((parseInt(FRONTEND_PORT) == 80 &&
+                        (USE_TLS == false || USE_TLS === 'false')) ||
+                      (parseInt(FRONTEND_PORT) == 443 &&
+                        (USE_TLS == true || USE_TLS === 'true'))
+                        ? ''
+                        : ':' + FRONTEND_PORT)}
+                  /
                 </div>
                 <Input
                   type="text"

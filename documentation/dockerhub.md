@@ -56,13 +56,18 @@ docker run -d \
 Create a `.env` file based on `.env.template`:
 
 ```env
+# Database configuration
 DB_USER=
 DB_PASSWORD=
 DB_NAME=
 DB_ENCRYPTION=
 
+# Application configuration
 CACTUS_PAD_EXPIRATION=
-CACTUS_BASE_URL=
+CACTUS_DOMAIN=
+CACTUS_USE_TLS=
+CACTUS_FRONTEND_PORT=
+CACTUS_WS_PORT=
 ```
 
 ### Notes

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.0-beta.1] - 2026-02-05
+
+### Added
+
+- Improved port handling to better support different deployment scenarios
+
+### Changed
+
+- Refined network configuration to prevent port conflicts and misrouting issues
+
+### Fixed
+
+- Fixed a bug that forced WebSocket connections to use `localhost`, causing issues in Docker and reverse-proxy setups
+
+---
+
 ## [1.0.0-alpha.1] - 2026-01-31
 
 ### Added

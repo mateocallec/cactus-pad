@@ -15,7 +15,7 @@ services:
       - cactus_network
 
   cactus_pad:
-    image: cactus-pad:latest
+    image: mateocallec/cactus-pad:latest
     container_name: cactus_pad
     restart: always
     environment:
@@ -27,7 +27,10 @@ services:
       DB_ENCRYPTION: ${DB_ENCRYPTION}
       CACTUS_PAD_EXPIRATION: ${CACTUS_PAD_EXPIRATION:-172800}
       NODE_ENV: production
-      VITE_BASE_URL: ${CACTUS_BASE_URL:-cactuspad}
+      VITE_DOMAIN: ${CACTUS_DOMAIN:-localhost}
+      VITE_USE_TLS: ${CACTUS_USE_TLS:-false}
+      VITE_FRONTEND_PORT: ${CACTUS_FRONTEND_PORT:-2102}
+      VITE_WS_PORT: ${CACTUS_WS_PORT:-2101}
     ports:
       - '2100:2100' # Backend
       - '2101:2101' # Websockets

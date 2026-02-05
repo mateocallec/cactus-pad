@@ -131,12 +131,18 @@ DB_ENCRYPTION=
 
 # Application configuration
 CACTUS_PAD_EXPIRATION=
-CACTUS_BASE_URL=
+CACTUS_DOMAIN=
+CACTUS_USE_TLS=
+CACTUS_FRONTEND_PORT=
+CACTUS_WS_PORT=
 ```
 
 - `DB_ENCRYPTION` → used for AES-256-GCM encryption of pad content
 - `CACTUS_PAD_EXPIRATION` → pad expiration in seconds (default 2 days)
-- `CACTUS_BASE_URL` → optional, base URL for links
+- `CACTUS_DOMAIN` → domain or IP
+- `CACTUS_USE_TLS` → set to true if you want to use HTTPS ans WSS
+- `CACTUS_FRONTEND_PORT` → frontend port
+- `CACTUS_WS_PORT` → websockets port
 
 ---
 
